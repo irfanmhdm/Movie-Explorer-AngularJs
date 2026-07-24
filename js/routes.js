@@ -1,39 +1,38 @@
 app.config(function ($routeProvider) {
+  $routeProvider
 
-    $routeProvider
+    .when("/login", {
+      templateUrl: "pages/login.html",
+      controller: "movieController",
+    })
 
-        .when("/home", {
+    .when("/register", {
+      templateUrl: "pages/register.html",
+      controller: "movieController",
+    })
 
-            templateUrl: "pages/home.html"
+    .when("/home", {
+      templateUrl: "pages/home.html",
+    })
 
-        })
+    .when("/movies", {
+      templateUrl: "pages/movies.html",
+    })
 
-        .when("/movies", {
+    .when("/details/:id", {
+      templateUrl: "pages/details.html",
+      controller: "movieController",
+    })
+    .when("/feedback", {
+      templateUrl: "pages/feedback.html",
+      controller: "movieController",
+    })
 
-            templateUrl: "pages/movies.html"
+    .when("/about", {
+      templateUrl: "pages/about.html",
+    })
 
-        })
-
-        
-        .when("/details/:id", {
-    templateUrl: "pages/details.html",
-    controller: "movieController"
-})
-        .when("/feedback", {
-    templateUrl: "pages/feedback.html",
-    controller: "movieController"
-})
-
-        .when("/about", {
-
-            templateUrl: "pages/about.html"
-
-        })
-
-        .otherwise({
-
-            redirectTo: "/home"
-
-        });
-
+    .otherwise({
+      redirectTo: "/login",
+    });
 });
