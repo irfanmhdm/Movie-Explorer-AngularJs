@@ -1,6 +1,8 @@
-app.controller("movieController", function($scope, $routeParams) { 
+app.controller("movieController", function ($scope, $routeParams) {
 
     $scope.appName = "Movie Explorer";
+
+    // -------------------- Movies --------------------
 
     $scope.movies = [
 
@@ -58,61 +60,94 @@ app.controller("movieController", function($scope, $routeParams) {
             cast: "Cillian Murphy",
             poster: "images/posters/oppenheimer.jpg",
             featured: true
-        } ];
-
-        $scope.searchText = "";
-
-        $scope.selectedGenre = "";
-
-        $scope.sortOption = "title";
-
-        $scope.genres = [
-            "Action",
-            "Adventure",
-            "Animation",
-            "Comedy",
-            "Drama",
-            "Fantasy",
-            "Horror",
-            "Romance",
-            "Sci-Fi",
-            "Thriller"
-
+        }
 
     ];
 
-    $scope.viewMovie = function(movie) {
-    window.location = "#!/details/" + movie.id;
-};
+    // -------------------- Search / Filter --------------------
 
-$scope.selectedMovie = {};
-console.log("Route ID:", $routeParams.id);
+    $scope.searchText = "";
+    $scope.selectedGenre = "";
+    $scope.sortOption = "title";
 
-if ($routeParams.id) {
+    $scope.genres = [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Comedy",
+        "Drama",
+        "Fantasy",
+        "Horror",
+        "Romance",
+        "Sci-Fi",
+        "Thriller"
+    ];
 
-    console.log("Looking for movie:", movieId);
+    // -------------------- View Details --------------------
 
-for (var i = 0; i < $scope.movies.length; i++) {
+    $scope.viewMovie = function (movie) {
+        window.location = "#!/details/" + movie.id;
+    };
 
-    console.log($scope.movies[i]);
+    // -------------------- Selected Movie --------------------
 
-    if ($scope.movies[i].id === movieId) {
-        $scope.selectedMovie = $scope.movies[i];
-        console.log("Found:", $scope.selectedMovie);
-        break;
-    }
-}
+    $scope.selectedMovie = {};
 
-    var movieId = parseInt($routeParams.id);
+    if ($routeParams.id) {
 
-    for (var i = 0; i < $scope.movies.length; i++) {
+        var movieId = parseInt($routeParams.id);
 
-        if ($scope.movies[i].id === movieId) {
-            $scope.selectedMovie = $scope.movies[i];
-            break;
+        for (var i = 0; i < $scope.movies.length; i++) {
+
+            if ($scope.movies[i].id === movieId) {
+                $scope.selectedMovie = $scope.movies[i];
+                break;
+            }
+
         }
 
     }
-}
+
+    // -------------------- Dashboard --------------------
+
+    $scope.totalMovies = $scope.movies.length;
+
+    $scope.totalGenres = [...new Set($scope.movies.map(function (movie) {
+        return movie.genre;
+    }))].length;
+
+    $scope.topRating = Math.max.apply(null, $scope.movies.map(function (movie) {
+        return movie.rating;
+    }));
+
+    $scope.featuredMovies = $scope.movies.filter(function (movie) {
+        return movie.featured;
+    }).length;
+
+
+    // -------------------- Feedback --------------------
+
+$scope.feedback = {};
+
+$scope.feedbackList = [];
+
+$scope.submitFeedback = function () {
+
+    if (!$scope.feedback.name ||
+        !$scope.feedback.email ||
+        !$scope.feedback.movie ||
+        !$scope.feedback.rating ||
+        !$scope.feedback.comment) {
+
+        return;
+    }
+
+    $scope.feedbackList.push(angular.copy($scope.feedback));
+
+    alert("Thank you for your feedback!");
+
+    $scope.feedback = {};
+
+};
 
 });

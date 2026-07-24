@@ -1,0 +1,122 @@
+<div class="container py-5">
+
+    <h2 class="text-center text-light mb-5">
+        Movie Feedback
+    </h2>
+
+    <div class="row">
+
+        <div class="col-lg-6">
+
+            <form name="feedbackForm" ng-submit="submitFeedback()" novalidate>
+
+                <div class="mb-3">
+                    <label class="form-label text-light">Name</label>
+                    <input type="text"
+                           class="form-control"
+                           ng-model="feedback.name"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-light">Email</label>
+                    <input type="email"
+                           class="form-control"
+                           ng-model="feedback.email"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-light">
+                        Favorite Movie
+                    </label>
+
+                    <select class="form-select"
+                            ng-model="feedback.movie"
+                            required>
+
+                        <option value="">Choose Movie</option>
+
+                        <option ng-repeat="movie in movies">
+                            {{movie.title}}
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label text-light">
+                        Rating
+                    </label>
+
+                    <select class="form-select"
+                            ng-model="feedback.rating"
+                            required>
+
+                        <option value="">Select Rating</option>
+                        <option>⭐ 1</option>
+                        <option>⭐⭐ 2</option>
+                        <option>⭐⭐⭐ 3</option>
+                        <option>⭐⭐⭐⭐ 4</option>
+                        <option>⭐⭐⭐⭐⭐ 5</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label text-light">
+                        Feedback
+                    </label>
+
+                    <textarea class="form-control"
+                              rows="5"
+                              ng-model="feedback.comment"
+                              required>
+                    </textarea>
+
+                </div>
+
+                <button class="btn btn-danger w-100">
+
+                    Submit Feedback
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <h4 class="text-light mb-3">
+                User Reviews
+            </h4>
+
+            <div class="card mb-3 bg-dark text-light border-secondary"
+                 ng-repeat="review in feedbackList">
+
+                <div class="card-body">
+
+                    <h5>{{review.name}}</h5>
+
+                    <p>
+                        <strong>{{review.movie}}</strong>
+                    </p>
+
+                    <p>{{review.rating}}</p>
+
+                    <p>{{review.comment}}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

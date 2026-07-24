@@ -19,7 +19,10 @@ app.config(function ($routeProvider) {
     templateUrl: "pages/details.html",
     controller: "movieController"
 })
-
+        .when("/feedback", {
+    templateUrl: "pages/feedback.html",
+    controller: "movieController"
+})
 
         .when("/about", {
 

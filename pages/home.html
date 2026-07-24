@@ -1,55 +1,55 @@
-<section class="hero">
+<div class="container py-5">
 
-    <div class="container text-center">
+    <div class="text-center mb-5">
 
-        <h1 class="display-3 fw-bold">
+        <h1 class="display-4 fw-bold text-light">
             Discover Your Next Favorite Movie
         </h1>
 
-        <p class="lead mt-4">
-            Explore thousands of movies from every genre with ratings, reviews, and detailed information.
+        <p class="text-secondary">
+            Browse, search and explore movies from different genres.
         </p>
 
-        <a href="#!/movies" class="btn btn-danger btn-lg px-5 mt-3">
+        <a href="#!/movies" class="btn btn-danger btn-lg mt-3">
             Explore Movies
         </a>
 
     </div>
 
-</section>
-
-<section class="container py-5">
-
-    <h2 class="text-center mb-5">
-        Featured Movies
-    </h2>
-
     <div class="row g-4">
 
-        <div class="col-lg-3 col-md-6"
-             ng-repeat="movie in movies">
-
-            <div class="card movie-card h-100">
-
-                <img ng-src="{{movie.poster}}"
-                     class="card-img-top">
-
-                <div class="card-body">
-
-                    <h5>{{movie.title}}</h5>
-
-                    <p>{{movie.genre}}</p>
-
-                    <span class="badge bg-danger">
-                        ⭐ {{movie.rating}}
-                    </span>
-
-                </div>
-
+        <div class="col-md-3 col-sm-6">
+            <div class="card dashboard-card text-center p-4">
+                <h1>🎬</h1>
+                <h2>{{totalMovies}}</h2>
+                <p>Total Movies</p>
             </div>
+        </div>
 
+        <div class="col-md-3 col-sm-6">
+            <div class="card dashboard-card text-center p-4">
+                <h1>🎭</h1>
+                <h2>{{totalGenres}}</h2>
+                <p>Genres</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card dashboard-card text-center p-4">
+                <h1>⭐</h1>
+                <h2>{{topRating}}</h2>
+                <p>Top Rating</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card dashboard-card text-center p-4">
+                <h1>🔥</h1>
+                <h2>{{featuredMovies}}</h2>
+                <p>Featured Movies</p>
+            </div>
         </div>
 
     </div>
 
-</section>
+</div>
