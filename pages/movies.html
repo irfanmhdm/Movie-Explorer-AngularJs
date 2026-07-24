@@ -1,0 +1,120 @@
+<div class="container py-5">
+
+    <h1 class="text-center mb-5">
+        Movie Catalogue
+    </h1>
+
+    <div class="row mb-5">
+
+        <div class="col-md-4">
+
+            <input
+                type="text"
+                class="form-control"
+                placeholder="Search Movie..."
+                ng-model="searchText">
+
+        </div>
+
+        <div class="col-md-4">
+
+            <select
+                class="form-select"
+                ng-model="selectedGenre">
+
+                <option value="">All Genres</option>
+
+                <option
+                    ng-repeat="genre in genres"
+                    value="{{genre}}">
+
+                    {{genre}}
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <select
+                class="form-select"
+                ng-model="sortOption">
+
+                <option value="title">Movie Name</option>
+
+                <option value="-rating">Highest Rating</option>
+
+                <option value="-year">Newest Movie</option>
+
+            </select>
+
+        </div>
+
+    </div>
+    <h5 class="text-light mb-4">
+    Showing {{ (movies | filter:searchText | filter:{genre:selectedGenre}).length }} Movies
+</h5>
+    <div class="row g-4">
+
+    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6"
+        ng-repeat="movie in movies | filter:searchText | filter:{genre:selectedGenre} | orderBy:sortOption">
+
+        <div class="card movie-card h-100">
+
+            <div class="poster-container">
+
+                <img ng-src="{{movie.poster}}"
+                    class="card-img-top movie-poster"
+                    alt="{{movie.title}}">
+
+                <span class="badge bg-danger rating-badge">
+                    ⭐ {{movie.rating}}
+                </span>
+
+                <span class="badge bg-dark genre-badge">
+                    {{movie.genre}}
+                </span>
+
+            </div>
+
+            <div class="card-body">
+
+                <h5 class="movie-title">
+                    {{movie.title}}
+                </h5>
+
+                <p class="movie-info">
+                    📅 {{movie.year}}
+                    &nbsp;&nbsp;
+                    ⏱ {{movie.duration}}
+                </p>
+
+                <p class="director">
+                    {{movie.director}}
+                </p>
+
+                <button
+                    class="btn btn-danger w-100"
+                    ng-click="viewMovie(movie)">
+
+                    View Details →
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

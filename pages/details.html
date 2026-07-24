@@ -1,0 +1,83 @@
+<div class="container py-5">
+
+    <div class="row">
+
+        <div class="col-lg-4">
+
+            <img ng-src="{{selectedMovie.poster}}"
+                 class="img-fluid rounded shadow">
+
+        </div>
+
+        <div class="col-lg-8">
+
+            <h1 class="mb-3">
+                {{selectedMovie.title}}
+            </h1>
+
+            <span class="badge bg-danger me-2">
+                ⭐ {{selectedMovie.rating}}
+            </span>
+
+            <span class="badge bg-secondary">
+                {{selectedMovie.genre}}
+            </span>
+
+            <hr>
+
+            <div class="row mt-4">
+
+                <div class="col-md-6 mb-3">
+
+                    <h6>Release Year</h6>
+
+                    <p>{{selectedMovie.year}}</p>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <h6>Duration</h6>
+
+                    <p>{{selectedMovie.duration}}</p>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <h6>Language</h6>
+
+                    <p>{{selectedMovie.language}}</p>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <h6>Director</h6>
+
+                    <p>{{selectedMovie.director}}</p>
+
+                </div>
+
+                <div class="col-12">
+
+                    <h6>Cast</h6>
+
+                    <p>{{selectedMovie.cast}}</p>
+
+                </div>
+
+            </div>
+
+            <a href="#!/movies"
+               class="btn btn-danger mt-3">
+
+                ← Back to Movies
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

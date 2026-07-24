@@ -11,6 +11,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "angular": "^1.8.3"
+    "angular": "^1.8.3",
+    "angular-route": "^1.8.3"
   }
 }
