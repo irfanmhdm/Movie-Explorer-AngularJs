@@ -1128,7 +1128,7 @@ body {
         rgba(15, 23, 42, 0.75) 50%,
         rgba(15, 23, 42, 0.95) 100%
       ),
-      url("../images/posters/bg.jpg") no-repeat center/cover;
+      url("../images/hero-bg.jpg") no-repeat center/cover;
   }
   .featured-banner {
     padding: 40px 30px;
