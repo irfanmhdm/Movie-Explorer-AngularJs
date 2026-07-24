@@ -1,70 +1,68 @@
-<div class="container py-5">
+<div class="login-page">
 
-    <div class="row justify-content-center">
+    <div class="login-overlay">
 
-        <div class="col-md-5">
+        <div class="container">
 
-            <div class="card shadow-lg border-0">
+            <div class="row justify-content-center align-items-center vh-100">
 
-                <div class="card-body p-4">
+                <div class="col-md-5">
 
-                    <h2 class="text-center mb-4">
+                    <div class="login-card">
 
-                        Login
+                        <div class="text-center mb-4">
 
-                    </h2>
+                            <h1>🎬 Movie Explorer</h1>
 
-                    <form ng-submit="loginUser()">
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-
-                                Username
-
-                            </label>
-
-                            <input
-                                type="text"
-                                class="form-control"
-                                ng-model="login.username"
-                                required>
+                            <p>Welcome Back!</p>
 
                         </div>
 
-                        <div class="mb-3">
+                        <form ng-submit="loginUser()">
 
-                            <label class="form-label">
+                            <div class="mb-3">
 
-                                Password
+                                <label class="form-label">Username</label>
 
-                            </label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    ng-model="login.username"
+                                    required>
 
-                            <input
-                                type="password"
-                                class="form-control"
-                                ng-model="login.password"
-                                required>
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">Password</label>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    ng-model="login.password"
+                                    required>
+
+                            </div>
+
+                            <button class="btn btn-danger w-100">
+
+                                Login
+
+                            </button>
+
+                        </form>
+
+                        <div class="text-center mt-4">
+
+                            Don't have an account?
+
+                            <a href="#!/register">
+
+                                Register
+
+                            </a>
 
                         </div>
-
-                        <button class="btn btn-primary w-100">
-
-                            Login
-
-                        </button>
-
-                    </form>
-
-                    <div class="text-center mt-3">
-
-                        New User?
-
-                        <a href="#!/register">
-
-                            Register Here
-
-                        </a>
 
                     </div>
 

@@ -1,55 +1,122 @@
-<div class="container py-5">
+<!-- HERO SECTION -->
 
-    <div class="text-center mb-5">
+<section class="hero">
 
-        <h1 class="display-4 fw-bold text-light">
-            Discover Your Next Favorite Movie
-        </h1>
+    <div class="container">
 
-        <p class="text-secondary">
-            Browse, search and explore movies from different genres.
-        </p>
+        <div class="row align-items-center">
 
-        <a href="#!/movies" class="btn btn-danger btn-lg mt-3">
-            Explore Movies
-        </a>
+            <!-- LEFT SIDE -->
+
+            <div class="col-lg-6 hero-content">
+
+                <span class="hero-tag">
+                    🎬 Welcome to Movie Explorer
+                </span>
+
+                <h1 class="hero-title">
+                    Discover Your
+                    <span>Next Favorite</span>
+                    Movie
+                </h1>
+
+                <p class="hero-subtitle">
+
+                    Explore blockbuster hits, timeless classics,
+                    and hidden gems across multiple genres.
+
+                </p>
+
+                <a href="#!/movies" class="btn btn-danger btn-lg hero-btn">
+
+                    Explore Movies
+
+                </a>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-6 text-center">
+
+                <div id="spline-container">
+
+                    <!-- Spline goes here -->
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
+
+</section>
+
+
+
+<!-- DASHBOARD -->
+
+<section class="container py-5">
 
     <div class="row g-4">
 
-        <div class="col-md-3 col-sm-6">
-            <div class="card dashboard-card text-center p-4">
+        <div class="col-md-3">
+
+            <div class="dashboard-card text-center p-4">
+
                 <h1>🎬</h1>
+
                 <h2>{{totalMovies}}</h2>
+
                 <p>Total Movies</p>
+
             </div>
+
         </div>
 
-        <div class="col-md-3 col-sm-6">
-            <div class="card dashboard-card text-center p-4">
+        <div class="col-md-3">
+
+            <div class="dashboard-card text-center p-4">
+
                 <h1>🎭</h1>
+
                 <h2>{{totalGenres}}</h2>
+
                 <p>Genres</p>
+
             </div>
+
         </div>
 
-        <div class="col-md-3 col-sm-6">
-            <div class="card dashboard-card text-center p-4">
+        <div class="col-md-3">
+
+            <div class="dashboard-card text-center p-4">
+
                 <h1>⭐</h1>
+
                 <h2>{{topRating}}</h2>
+
                 <p>Top Rating</p>
+
             </div>
+
         </div>
 
-        <div class="col-md-3 col-sm-6">
-            <div class="card dashboard-card text-center p-4">
+        <div class="col-md-3">
+
+            <div class="dashboard-card text-center p-4">
+
                 <h1>🔥</h1>
+
                 <h2>{{featuredMovies}}</h2>
-                <p>Featured Movies</p>
+
+                <p>Featured</p>
+
             </div>
+
         </div>
 
     </div>
 
-</div>
+</section>
