@@ -1,113 +1,97 @@
 <div class="register-page">
-
-    <div class="login-overlay">
-
-        <div class="container">
-
-            <div class="row justify-content-center align-items-center vh-100">
-
-                <div class="col-md-5">
-
-                    <div class="login-card">
-
-                        <div class="text-center mb-4">
-
-                            <h1>🎬 Movie Explorer</h1>
-
-                            <p>Create Your Account</p>
-
-                        </div>
-
-                        <form ng-submit="registerUser()">
-
-                            <div class="mb-3">
-
-                                <label class="form-label">Full Name</label>
-
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    ng-model="register.name"
-                                    required>
-
-                            </div>
-
-                            <div class="mb-3">
-
-                                <label class="form-label">Email</label>
-
-                                <input
-                                    type="email"
-                                    class="form-control"
-                                    ng-model="register.email"
-                                    required>
-
-                            </div>
-
-                            <div class="mb-3">
-
-                                <label class="form-label">Username</label>
-
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    ng-model="register.username"
-                                    required>
-
-                            </div>
-
-                            <div class="mb-3">
-
-                                <label class="form-label">Password</label>
-
-                                <input
-                                    type="password"
-                                    class="form-control"
-                                    ng-model="register.password"
-                                    required>
-
-                            </div>
-
-                            <div class="mb-3">
-
-                                <label class="form-label">Confirm Password</label>
-
-                                <input
-                                    type="password"
-                                    class="form-control"
-                                    ng-model="register.confirmPassword"
-                                    required>
-
-                            </div>
-
-                            <button class="btn btn-success w-100">
-
-                                Register
-
-                            </button>
-
-                        </form>
-
-                        <div class="text-center mt-4">
-
-                            Already have an account?
-
-                            <a href="#!/login">
-
-                                Login
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+  <div class="login-overlay">
+    <div class="container">
+      <div class="row justify-content-center align-items-center min-vh-100 py-5">
+        <div class="col-xl-5 col-lg-6 col-md-8 col-sm-10" data-aos="fade-up" data-aos-duration="1000">
+          <div class="login-card shadow-lg">
+            <!-- Header -->
+            <div class="text-center mb-4">
+              <h1 class="fw-bold text-white mb-2">🎬 Movie<span>Explorer</span></h1>
+              <p class="text-secondary fs-6">Create your account and start your cinematic journey.</p>
             </div>
 
+            <!-- Form -->
+            <form ng-submit="registerUser()" novalidate>
+              <div class="mb-3">
+                <label class="form-label text-secondary fw-semibold">
+                  <i class="bi bi-person me-2"></i>Full Name
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter your full name"
+                  ng-model="register.name"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label text-secondary fw-semibold">
+                  <i class="bi bi-envelope me-2"></i>Email Address
+                </label>
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                  ng-model="register.email"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label text-secondary fw-semibold">
+                  <i class="bi bi-shield-lock me-2"></i>Username
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Choose a username"
+                  ng-model="register.username"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label text-secondary fw-semibold">
+                  <i class="bi bi-lock me-2"></i>Password
+                </label>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Minimum 6 characters"
+                  ng-model="register.password"
+                  required
+                />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label text-secondary fw-semibold">
+                  <i class="bi bi-lock-fill me-2"></i>Confirm Password
+                </label>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Re-enter password"
+                  ng-model="register.confirmPassword"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-success-theme btn-lg w-100 d-flex justify-content-center align-items-center gap-2">
+                Create Account <i class="bi bi-check-circle"></i>
+              </button>
+            </form>
+
+            <!-- Redirect -->
+            <div class="text-center mt-4 text-secondary">
+              Already have an account?
+              <a href="#!/login" class="ms-1 text-danger fw-semibold">
+                Sign In
+              </a>
+            </div>
+          </div>
         </div>
-
+      </div>
     </div>
-
+  </div>
 </div>

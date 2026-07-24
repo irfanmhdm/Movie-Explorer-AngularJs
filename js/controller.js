@@ -116,6 +116,8 @@ app.controller(
         cast: "Matthew McConaughey",
         poster: "images/posters/Interstellar.jpg",
         featured: true,
+        description:
+          "A team of astronauts travel through a mysterious wormhole in search of a new home for humanity as Earth becomes increasingly uninhabitable. Their journey tests love, sacrifice, and the limits of time.",
       },
 
       {
@@ -380,7 +382,7 @@ app.controller(
         cast: "Shameik Moore",
         poster: "images/posters/Spider-verse.jpg",
         featured: true,
-      }
+      },
     ];
 
     // -------------------- Search / Filter --------------------

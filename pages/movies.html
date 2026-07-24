@@ -1,120 +1,108 @@
-<div class="container py-5">
+<!-- Background Blur Orbs -->
+<div class="blur-orb blur-orb-red" style="top: 15%;"></div>
+<div class="blur-orb blur-orb-blue" style="bottom: 25%;"></div>
 
-    <h1 class="text-center mb-5">
-        Movie Catalogue
-    </h1>
+<div class="container py-5" style="padding-top: 120px !important;">
+  <!-- Title Header -->
+  <div class="text-center mb-5" data-aos="fade-down" data-aos-duration="800">
+    <h1 class="display-5 fw-bold text-white mb-2">🎬 Movie Catalog</h1>
+    <p class="text-secondary fs-6">Find your favorite blockbusters, filter by genre, and sort by rating or year.</p>
+  </div>
 
-    <div class="row mb-5">
-
-        <div class="col-md-4">
-
-            <input
-                type="text"
-                class="form-control"
-                placeholder="Search Movie..."
-                ng-model="searchText">
-
+  <!-- Filter & Search Bar -->
+  <div class="filter-bar shadow" data-aos="fade-up" data-aos-duration="800">
+    <div class="row g-3">
+      <!-- Search Input -->
+      <div class="col-lg-5 col-md-12">
+        <div class="input-group">
+          <span class="input-group-text bg-transparent border-secondary border-end-0 text-secondary">
+            <i class="bi bi-search"></i>
+          </span>
+          <input
+            type="text"
+            class="form-control border-start-0"
+            placeholder="Search movie by title, cast, or director..."
+            ng-model="searchText"
+          />
         </div>
+      </div>
 
-        <div class="col-md-4">
+      <!-- Genre Dropdown -->
+      <div class="col-lg-3 col-md-6">
+        <select class="form-select" ng-model="selectedGenre">
+          <option value="">All Genres</option>
+          <option ng-repeat="genre in genres" value="{{genre}}">
+            {{genre}}
+          </option>
+        </select>
+      </div>
 
-            <select
-                class="form-select"
-                ng-model="selectedGenre">
-
-                <option value="">All Genres</option>
-
-                <option
-                    ng-repeat="genre in genres"
-                    value="{{genre}}">
-
-                    {{genre}}
-
-                </option>
-
-            </select>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <select
-                class="form-select"
-                ng-model="sortOption">
-
-                <option value="title">Movie Name</option>
-
-                <option value="-rating">Highest Rating</option>
-
-                <option value="-year">Newest Movie</option>
-
-            </select>
-
-        </div>
-
+      <!-- Sort Dropdown -->
+      <div class="col-lg-4 col-md-6">
+        <select class="form-select" ng-model="sortOption">
+          <option value="title">Sort by: Title (A-Z)</option>
+          <option value="-rating">Sort by: Highest Rating</option>
+          <option value="-year">Sort by: Newest Release</option>
+        </select>
+      </div>
     </div>
-    <h5 class="text-light mb-4">
-    Showing {{ (movies | filter:searchText | filter:{genre:selectedGenre}).length }} Movies
-</h5>
-    <div class="row g-4">
+  </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6"
-        ng-repeat="movie in movies | filter:searchText | filter:{genre:selectedGenre} | orderBy:sortOption">
+  <!-- Results Count -->
+  <div class="d-flex align-items-center justify-content-between mb-4" data-aos="fade-up" data-aos-duration="600">
+    <h5 class="text-secondary mb-0 fw-semibold">
+      Showing <span class="text-danger">{{ (movies | filter:searchText | filter:{genre:selectedGenre}).length }}</span> Movies
+    </h5>
+  </div>
 
-        <div class="card movie-card h-100 ">
-
-            <div class="poster-container">
-
-                <img ng-src="{{movie.poster}}"
-                    class="card-img-top movie-poster"
-                    alt="{{movie.title}}">
-
-                <span class="badge bg-danger rating-badge">
-                    ⭐ {{movie.rating}}
-                </span>
-
-                <span class="badge bg-dark genre-badge">
-                    {{movie.genre}}
-                </span>
-
-            </div>
-
-            <div class="card-body">
-
-                <h5 class="movie-title">
-                    {{movie.title}}
-                </h5>
-
-                <p class="movie-info">
-                    📅 {{movie.year}}
-                    &nbsp;&nbsp;
-                    ⏱ {{movie.duration}}
-                </p>
-
-                <p class="director">
-                    {{movie.director}}
-                </p>
-
-                <button
-                    class="btn btn-danger w-100"
-                    ng-click="viewMovie(movie)">
-
-                    View Details →
-
-                </button>
-
-            </div>
-
+  <!-- Movies Grid -->
+  <div class="row g-4">
+    <!-- Movie Box -->
+    <div
+      class="col-xl-3 col-lg-4 col-md-6 col-sm-6"
+      ng-repeat="movie in movies | filter:searchText | filter:{genre:selectedGenre} | orderBy:sortOption"
+      data-aos="fade-up"
+      data-aos-delay="{{$index * 30}}"
+      data-aos-duration="600"
+    >
+      <div class="movie-card">
+        <div class="poster-container">
+          <img ng-src="{{movie.poster}}" class="movie-poster" alt="{{movie.title}}" />
+          <span class="rating-badge">⭐ {{movie.rating}}</span>
+          <span class="genre-badge">{{movie.genre}}</span>
+          <div class="poster-overlay">
+          </div>
         </div>
-
+        
+        <div class="card-body">
+          <h5 class="movie-title text-truncate" title="{{movie.title}}">{{movie.title}}</h5>
+          
+          <div class="movie-info">
+            <span><i class="bi bi-calendar3 me-1 text-danger"></i> {{movie.year}}</span>
+            <span><i class="bi bi-clock me-1 text-danger"></i> {{movie.duration}}</span>
+          </div>
+          
+          <p class="director text-secondary text-truncate mb-3">
+            Dir: <strong>{{movie.director}}</strong>
+          </p>
+          
+          <button class="card-btn mt-auto" ng-click="viewMovie(movie)">
+            View Details <i class="bi bi-chevron-right ms-1"></i>
+          </button>
+        </div>
+      </div>
     </div>
 
-</div>
-
-            </div>
-
-        </div>
-
+    <!-- Empty State -->
+    <div class="col-12 text-center py-5" ng-if="(movies | filter:searchText | filter:{genre:selectedGenre}).length === 0">
+      <div class="text-secondary mb-4">
+        <i class="bi bi-file-earmark-x" style="font-size: 4rem; color: var(--accent);"></i>
+      </div>
+      <h3 class="text-white">No Movies Found</h3>
+      <p class="text-secondary">We couldn't find any movies matching "{{searchText}}" in the selected options.</p>
+      <button class="btn btn-outline-danger btn-sm mt-3 px-4 py-2" ng-click="searchText = ''; selectedGenre = '';">
+        Reset Search & Filters
+      </button>
     </div>
-
+  </div>
 </div>

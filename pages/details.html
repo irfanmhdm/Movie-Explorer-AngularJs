@@ -1,83 +1,119 @@
-<div class="container py-5">
+<div class="details-wrapper">
+  <!-- Blurred Movie Poster Backdrop -->
+  <div class="details-bg" ng-style="{'background-image': 'url(' + selectedMovie.poster + ')'}"></div>
 
-    <div class="row">
-
-        <div class="col-lg-4">
-
-            <img ng-src="{{selectedMovie.poster}}"
-                 class="img-fluid rounded shadow">
-
-        </div>
-
-        <div class="col-lg-8">
-
-            <h1 class="mb-3">
-                {{selectedMovie.title}}
-            </h1>
-
-            <span class="badge bg-danger me-2">
-                ⭐ {{selectedMovie.rating}}
-            </span>
-
-            <span class="badge bg-secondary">
-                {{selectedMovie.genre}}
-            </span>
-
-            <hr>
-
-            <div class="row mt-4">
-
-                <div class="col-md-6 mb-3">
-
-                    <h6>Release Year</h6>
-
-                    <p>{{selectedMovie.year}}</p>
-
-                </div>
-
-                <div class="col-md-6 mb-3">
-
-                    <h6>Duration</h6>
-
-                    <p>{{selectedMovie.duration}}</p>
-
-                </div>
-
-                <div class="col-md-6 mb-3">
-
-                    <h6>Language</h6>
-
-                    <p>{{selectedMovie.language}}</p>
-
-                </div>
-
-                <div class="col-md-6 mb-3">
-
-                    <h6>Director</h6>
-
-                    <p>{{selectedMovie.director}}</p>
-
-                </div>
-
-                <div class="col-12">
-
-                    <h6>Cast</h6>
-
-                    <p>{{selectedMovie.cast}}</p>
-
-                </div>
-
-            </div>
-
-            <a href="#!/movies"
-               class="btn btn-danger mt-3">
-
-                ← Back to Movies
-
-            </a>
-
-        </div>
-
+  <div class="container" style="position: relative; z-index: 5;">
+    <!-- Back Navigation -->
+    <div class="mb-4" data-aos="fade-down" data-aos-duration="600">
+      <a href="#!/movies" class="back-btn shadow-sm">
+        <i class="bi bi-arrow-left"></i> Back to Catalog
+      </a>
     </div>
 
+    <!-- Details Box -->
+    <div class="row g-5 align-items-start">
+      <!-- Left: Poster Column -->
+      <div class="col-lg-4" data-aos="fade-right" data-aos-duration="800">
+        <div class="position-relative">
+          <img
+            ng-src="{{selectedMovie.poster}}"
+            class="img-fluid details-poster"
+            alt="{{selectedMovie.title}}"
+          />
+        </div>
+      </div>
+
+      <!-- Right: Content Column -->
+      <div class="col-lg-8" data-aos="fade-left" data-aos-duration="800">
+        <!-- Title & Badges -->
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="details-meta-pill rating shadow">
+            <i class="bi bi-star-fill text-warning"></i> {{selectedMovie.rating}} / 10 Rating
+          </span>
+          <span class="details-meta-pill shadow">
+            <i class="bi bi-film text-danger"></i> {{selectedMovie.genre}}
+          </span>
+          <span class="details-meta-pill shadow">
+            <i class="bi bi-clock text-danger"></i> {{selectedMovie.duration}}
+          </span>
+        </div>
+
+        <h1 class="details-title mb-4 fw-bold text-white">{{selectedMovie.title}}</h1>
+
+        <!-- Details Grid Card -->
+        <div class="dashboard-card text-start p-4 mb-4">
+          <div class="row g-4">
+            <!-- release year -->
+            <div class="col-md-6 col-sm-6">
+              <div class="info-label">Release Year</div>
+              <div class="info-val">{{selectedMovie.year}}</div>
+            </div>
+
+            <!-- language -->
+            <div class="col-md-6 col-sm-6">
+              <div class="info-label">Language</div>
+              <div class="info-val">{{selectedMovie.language}}</div>
+            </div>
+
+            <!-- Director -->
+            <div class="col-md-6 col-sm-6">
+              <div class="info-label">Director</div>
+              <div class="info-val">{{selectedMovie.director}}</div>
+            </div>
+
+            <!-- Cast -->
+            <div class="col-md-6 col-sm-6">
+              <div class="info-label">Lead Cast</div>
+              <div class="info-val">{{selectedMovie.cast}}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description / About -->
+        <div class="mb-4">
+          <h5 class="text-white mb-3 fw-bold">Synopsis & Details</h5>
+          <p class="text-secondary" style="line-height: 1.8; font-size: 1.05rem;">
+            This film is an outstanding masterpiece directed by <strong>{{selectedMovie.director}}</strong>. It features spectacular performances by <strong>{{selectedMovie.cast}}</strong> and others, taking you on an immersive, visual journey. Released in <strong>{{selectedMovie.year}}</strong>, the movie runs for <strong>{{selectedMovie.duration}}</strong>, with its main dialogue track in <strong>{{selectedMovie.language}}</strong>. Enjoy exploring details and reviews!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggested Movies Section -->
+    <div class="suggested-section" data-aos="fade-up" data-aos-duration="1000">
+      <h3 class="section-title mb-4">🎬 More Like This</h3>
+      
+      <div class="row g-4">
+        <!-- Loop over movies with matching genre, limiting to 5, excluding current movie via ng-if -->
+        <div
+          class="col-xl-3 col-lg-4 col-md-6 col-sm-6"
+          ng-repeat="movie in movies | filter:{genre:selectedMovie.genre} | limitTo:5"
+          ng-if="movie.id !== selectedMovie.id"
+        >
+          <div class="movie-card">
+            <div class="poster-container">
+              <img ng-src="{{movie.poster}}" class="movie-poster" alt="{{movie.title}}" />
+              <span class="rating-badge">⭐ {{movie.rating}}</span>
+              <span class="genre-badge">{{movie.genre}}</span>
+              <div class="poster-overlay">
+                <button class="btn btn-danger w-100 py-2 rounded-3 fw-semibold" ng-click="viewMovie(movie)">
+                  Quick View
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <h5 class="movie-title text-truncate" title="{{movie.title}}">{{movie.title}}</h5>
+              <div class="movie-info">
+                <span>📅 {{movie.year}}</span>
+                <span>⏱ {{movie.duration}}</span>
+              </div>
+              <button class="card-btn mt-auto" ng-click="viewMovie(movie)">
+                View Details <i class="bi bi-chevron-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

@@ -1,122 +1,222 @@
-<!-- HERO SECTION -->
+<!-- Background Blur Orbs -->
+<div class="blur-orb blur-orb-red"></div>
+<div class="blur-orb blur-orb-blue"></div>
 
-<section class="hero">
-
-    <div class="container">
-
-        <div class="row align-items-center">
-
-            <!-- LEFT SIDE -->
-
-            <div class="col-lg-6 hero-content">
-
-                <span class="hero-tag">
-                    🎬 Welcome to Movie Explorer
-                </span>
-
-                <h1 class="hero-title">
-                    Discover Your
-                    <span>Next Favorite</span>
-                    Movie
-                </h1>
-
-                <p class="hero-subtitle">
-
-                    Explore blockbuster hits, timeless classics,
-                    and hidden gems across multiple genres.
-
-                </p>
-
-                <a href="#!/movies" class="btn btn-danger btn-lg hero-btn">
-
-                    Explore Movies
-
-                </a>
-
-            </div>
-
-            <!-- RIGHT SIDE -->
-
-            <div class="col-lg-6 text-center">
-
-                <div id="spline-container">
-
-                    <!-- Spline goes here -->
-
-                </div>
-
-            </div>
-
+<!-- ================= HERO SECTION ================= -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div
+        class="col-lg-6 hero-content text-start"
+        data-aos="fade-right"
+        data-aos-duration="1000"
+      >
+        <span class="hero-tag">
+          <i class="bi bi-star-fill me-1"></i> #1 Movie Catalog
+        </span>
+        <h1 class="hero-title">
+          Discover <br />
+          <span>Blockbusters</span> <br />
+          & Hidden Gems
+        </h1>
+        <p class="hero-text">
+          Browse thousands of movies, discover top-rated films, explore genres,
+          and submit reviews. Your ultimate cinematic companion.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#!/movies" class="hero-btn">
+            Explore Movies <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+          <a href="#!/about" class="btn back-btn px-4 py-3"> Learn More </a>
         </div>
+      </div>
 
+      <!-- Right Side: 3D Camera Animation -->
+      <div
+        class="col-lg-6 hero-poster-container"
+        data-aos="fade-left"
+        data-aos-duration="1000"
+      >
+        <div
+          class="hero-poster-container"
+          data-aos="zoom-in"
+          data-aos-duration="1200"
+        >
+          <div class="hero-poster-glow"></div>
+
+          <model-viewer
+            src="asset/models/1930s_movie_camera.glb"
+            alt="1930's Movie Camera"
+            auto-rotate
+            rotation-per-second="8deg"
+            camera-controls
+            interaction-prompt="none"
+            shadow-intensity="1.2"
+            exposure="1.15"
+            environment-image="neutral"
+            class="camera-model"
+          >
+          </model-viewer>
+        </div>
+      </div>
     </div>
-
+  </div>
 </section>
 
-
-
-<!-- DASHBOARD -->
-
-<section class="container py-5">
-
-    <div class="row g-4">
-
-        <div class="col-md-3">
-
-            <div class="dashboard-card text-center p-4">
-
-                <h1>🎬</h1>
-
-                <h2>{{totalMovies}}</h2>
-
-                <p>Total Movies</p>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="dashboard-card text-center p-4">
-
-                <h1>🎭</h1>
-
-                <h2>{{totalGenres}}</h2>
-
-                <p>Genres</p>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="dashboard-card text-center p-4">
-
-                <h1>⭐</h1>
-
-                <h2>{{topRating}}</h2>
-
-                <p>Top Rating</p>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="dashboard-card text-center p-4">
-
-                <h1>🔥</h1>
-
-                <h2>{{featuredMovies}}</h2>
-
-                <p>Featured</p>
-
-            </div>
-
-        </div>
-
+<!-- ================= DASHBOARD STATISTICS ================= -->
+<section class="container py-5" style="position: relative; z-index: 5">
+  <div class="row g-4" data-aos="fade-up" data-aos-duration="800">
+    <!-- Stat 1 -->
+    <div class="col-xl-3 col-md-6">
+      <div class="dashboard-card">
+        <i class="bi bi-film stat-icon"></i>
+        <h3>{{totalMovies}}</h3>
+        <p>Total Movies</p>
+      </div>
     </div>
+    <!-- Stat 2 -->
+    <div class="col-xl-3 col-md-6">
+      <div class="dashboard-card">
+        <i class="bi bi-tags stat-icon"></i>
+        <h3>{{totalGenres}}</h3>
+        <p>Total Genres</p>
+      </div>
+    </div>
+    <!-- Stat 3 -->
+    <div class="col-xl-3 col-md-6">
+      <div class="dashboard-card">
+        <i class="bi bi-star stat-icon"></i>
+        <h3>{{topRating}}</h3>
+        <p>Top Rating</p>
+      </div>
+    </div>
+    <!-- Stat 4 -->
+    <div class="col-xl-3 col-md-6">
+      <div class="dashboard-card">
+        <i class="bi bi-fire stat-icon"></i>
+        <h3>{{featuredMovies}}</h3>
+        <p>Featured Movies</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ================= TRENDING MOVIES ================= -->
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <h2 class="section-title mb-0">🔥 Trending Movies</h2>
+    <a href="#!/movies" class="text-danger fw-semibold text-decoration-none">
+      View All <i class="bi bi-chevron-right fs-6"></i>
+    </a>
+  </div>
+
+  <div class="row g-4">
+    <div
+      class="col-xl-3 col-lg-4 col-md-6 col-sm-6"
+      ng-repeat="movie in movies | limitTo:8"
+      data-aos="fade-up"
+      data-aos-delay="{{$index * 50}}"
+      data-aos-duration="600"
+    >
+      <div class="movie-card">
+        <div class="poster-container">
+          <img
+            ng-src="{{movie.poster}}"
+            class="movie-poster"
+            alt="{{movie.title}}"
+          />
+          <span class="rating-badge">⭐ {{movie.rating}}</span>
+          <span class="genre-badge">{{movie.genre}}</span>
+          <div class="poster-overlay"></div>
+        </div>
+        <div class="card-body">
+          <h5 class="movie-title text-truncate" title="{{movie.title}}">
+            {{movie.title}}
+          </h5>
+          <div class="movie-info">
+            <span
+              ><i class="bi bi-calendar3 me-1 text-danger"></i>
+              {{movie.year}}</span
+            >
+            <span
+              ><i class="bi bi-clock me-1 text-danger"></i>
+              {{movie.duration}}</span
+            >
+          </div>
+          <p class="director text-truncate">
+            Dir: <strong>{{movie.director}}</strong>
+          </p>
+          <button class="card-btn mt-auto" ng-click="viewMovie(movie)">
+            View Details <i class="bi bi-chevron-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED BANNER ================= -->
+<section class="container py-4" data-aos="zoom-in" data-aos-duration="1000">
+  <div
+    class="featured-banner"
+    ng-repeat="movie in movies | filter:{featured:true} | limitTo:1"
+  >
+    <div
+      class="featured-banner-overlay"
+      ng-style="{'background-image': 'linear-gradient(to right, #0f172a 45%, rgba(15, 23, 42, 0.65) 75%, transparent 100%), url(' + movie.poster + ')'}"
+    ></div>
+    <div class="featured-banner-content">
+      <span class="featured-badge">Spotlight Featured</span>
+      <h2 class="featured-title text-white fw-bold">{{movie.title}}</h2>
+
+      <div class="featured-meta">
+        <span
+          ><i class="bi bi-star-fill text-warning me-1"></i> {{movie.rating}} /
+          10</span
+        >
+        <span><i class="bi bi-clock me-1"></i> {{movie.duration}}</span>
+        <span><i class="bi bi-film me-1"></i> {{movie.genre}}</span>
+      </div>
+
+      <p class="featured-desc text-secondary">
+        Directed by the visionary filmmaker
+        <strong>{{movie.director}}</strong> and starring a stellar performance
+        by <strong>{{movie.cast}}</strong>. Experience this cinematic wonder.
+      </p>
+
+      <button
+        class="btn btn-danger btn-lg px-4 py-3 rounded-3 fw-bold"
+        ng-click="viewMovie(movie)"
+      >
+        <i class="bi bi-play-fill me-2"></i> Watch Details Now
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GENRES EXPLORER ================= -->
+<section class="container py-5 mb-5">
+  <h2 class="section-title">🎭 Explore Genres</h2>
+
+  <div class="genre-grid" data-aos="fade-up" data-aos-duration="800">
+    <a href="#!/movies" class="genre-card" ng-repeat="g in genres">
+      <i
+        class="bi"
+        ng-class="{
+        'bi-shield-shaded': g === 'Action',
+        'bi-compass': g === 'Adventure',
+        'bi-palette': g === 'Animation',
+        'bi-emoji-laughing': g === 'Comedy',
+        'bi-film': g === 'Drama',
+        'bi-magic': g === 'Fantasy',
+        'bi-ghost': g === 'Horror',
+        'bi-heart-fill': g === 'Romance',
+        'bi-rocket-takeoff': g === 'Sci-Fi',
+        'bi-incognito': g === 'Thriller'
+      }"
+      ></i>
+      <span>{{g}}</span>
+    </a>
+  </div>
 </section>
