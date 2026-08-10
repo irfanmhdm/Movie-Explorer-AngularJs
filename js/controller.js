@@ -380,7 +380,7 @@ app.controller(
         language: "English",
         director: "Bob Persichetti",
         cast: "Shameik Moore",
-        poster: "images/posters/Spider-verse.jpg",
+        poster: "images/posters/spider-verse.jpg",
         featured: true,
       },
     ];
