@@ -227,7 +227,7 @@ app.controller(
         language: "English",
         director: "Denis Villeneuve",
         cast: "Ryan Gosling",
-        poster: "images/posters/Bladerunner2049.jpg",
+        poster: "images/posters/bladerunner2049.jpg",
         featured: false,
       },
 
